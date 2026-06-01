@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroForte & Sustentável</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            --verde-escuro: #1b4332;
+            --verde-principal: #2d6a4f;
+            --verde-claro: #d8f3dc;
+            --laranja-terra: #b76935;
+            --texto-escuro: #2b2d42;
+            --fundo-claro: #f8f9fa;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fundo-claro);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Menu */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--verde-escuro);
+        }
+
+        .logo span {
+            color: var(--laranja-terra);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--verde-principal);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad451?q=80&w=1920') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--laranja-terra);
+            color: var(--branco);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #965328;
+        }
+
+        /* Seção Manifesto */
+        .manifesto {
+            padding: 5rem 5%;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .manifesto h2 {
+            color: var(--verde-escuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .manifesto blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #555;
+            border-left: 4px solid var(--verde-principal);
+            padding-left: 1rem;
+        }
+
+        /* Seção Pilares (Cards) */
+        .pilares {
+            background-color: var(--verde-claro);
+            padding: 5rem 5%;
+        }
+
+        .pilares-titulo {
+            text-align: center;
+            color: var(--verde-escuro);
+            margin-bottom: 3rem;
+            font-size: 2rem;
+        }
+
+        .container-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1xl));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--branco);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--verde-escuro);
+            margin-bottom: 1rem;
+        }
+
+        /* Seção Contato */
+        .contato {
+            padding: 5rem 5%;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contato h2 {
+            color: var(--verde-escuro);
+            margin-bottom: 2rem;
+        }
+
+        .form-grupo {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-grupo input, .form-grupo textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-menu { display: none; } /* Simplificado para o exemplo */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Agro<span>Forte</span></div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#manifesto">Manifesto</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Equilíbrio no Campo: Produzir com Tecnologia, Preservar para o Futuro</h1>
+        <p>A força do agronegócio moderno alimentando o mundo em perfeita harmonia com a preservação ambiental.</p>
+        <a href="#pilares" class="btn">Conheça Nossos Pilares</a>
+    </section>
+
+    <section id="manifesto" class="manifesto">
+        <h2>Nosso Compromisso</h2>
+        <blockquote>
+            "O futuro do planeta depende da nossa capacidade de produzir em harmonia com a natureza. Não existe agro forte sem solo saudável, sem água limpa e sem biodiversidade. Nosso compromisso é mostrar que a alta produtividade e a conservação ambiental são a única estrada possível para o amanhã."
+        </blockquote>
+    </section>
+
+    <section id="pilares" class="pilares">
+        <h2 class="pilares-titulo">Como Construímos o Amanhã</h2>
+        <div class="container-cards">
+            
+            <div class="card">
+                <div class="card-icon">🌾</div>
+                <h3>Tecnologia Verde</h3>
+                <p>Da precisão ao prato: como o uso de drones, sensores e inteligência artificial reduz radicalmente o impacto ambiental no campo e otimiza insumos.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌳</div>
+                <h3>Conservação Prática</h3>
+                <p>O solo como maior ativo. Implementação de técnicas como o plantio direto, rotação de culturas e a Integração Lavoura-Pecuária-Floresta (ILPF).</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>Economia Sustentável</h3>
+                <p>Verde que gera lucro. O mercado internacional prioriza quem preserva. Foco em créditos de carbono e certificações que valorizam o produto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contato">
+        <h2>Una-se ao Futuro do Agro</h2>
+        <form id="meuFormulario">
+            <div class="form-grupo">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required placeholder="Seu nome completo">
+            </div>
+            <div class="form-grupo">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" required placeholder="seu.email@exemplo.com">
+            </div>
+            <div class="form-grupo">
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" rows="4" required placeholder="Como podemos colaborar?"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AgroForte Sustentável. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Interatividade do Formulário de Contato
+        document.getElementById('meuFormulario').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede a página de recarregar
+            
+            // Pega os valores digitados
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+
+            // Exibe uma mensagem de sucesso simpática
+            alert(`Obrigado pelo contato, ${nome}! Nossa equipe do Agro Forte responderá em breve no e-mail: ${email}.`);
+            
+            // Limpa o formulário
+            this.reset();
+        });
+
+        // Efeito de rolagem suave ao clicar nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
